@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Tidyping logo: a chat bubble holding three neat, aligned lines (tidy notifications) -->
+  <rect width="512" height="512" rx="112" fill="#0b8a5f"/>
+  <path d="M128 140h256a36 36 0 0 1 36 36v136a36 36 0 0 1-36 36H236l-72 56v-56h-36a36 36 0 0 1-36-36V176a36 36 0 0 1 36-36z" fill="#ffffff"/>
+  <rect x="150" y="190" width="212" height="26" rx="13" fill="#0b8a5f"/>
+  <rect x="150" y="238" width="160" height="26" rx="13" fill="#0b8a5f" opacity="0.75"/>
+  <rect x="150" y="286" width="104" height="26" rx="13" fill="#0b8a5f" opacity="0.5"/>
+</svg>
