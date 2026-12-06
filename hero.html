@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1840px; height: 900px; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: linear-gradient(135deg, #f3faf7 0%, #e3f3ec 100%); display: flex; align-items: center; padding: 0 110px; gap: 90px; color: #172b4d; }
+  .left { flex: 1; }
+  .brand { display: flex; align-items: center; gap: 22px; margin-bottom: 44px; }
+  .brand img { width: 96px; height: 96px; }
+  .brand span { font-size: 64px; font-weight: 700; letter-spacing: -1px; }
+  .brand span b { color: #0b8a5f; font-weight: 700; }
+  h1 { font-size: 62px; line-height: 1.12; font-weight: 700; margin-bottom: 40px; letter-spacing: -0.5px; }
+  ul { list-style: none; }
+  li { font-size: 32px; margin-bottom: 20px; display: flex; align-items: center; gap: 18px; color: #344563; }
+  li::before { content: ""; width: 30px; height: 30px; border-radius: 50%; background: #0b8a5f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat; flex: none; }
+  .right { width: 760px; }
+  .space { background: #fff; border-radius: 24px; box-shadow: 0 24px 60px rgba(9,30,66,.16); padding: 34px; }
+  .space-head { font-size: 22px; color: #5e6c84; font-weight: 600; padding-bottom: 20px; border-bottom: 1px solid #ebecf0; margin-bottom: 26px; }
+  .msg { display: flex; gap: 18px; }
+  .avatar { width: 54px; height: 54px; border-radius: 14px; flex: none; }
+  .card { border: 1px solid #dfe1e6; border-radius: 16px; padding: 24px 26px; flex: 1; }
+  .card .key { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .card .sub { font-size: 19px; color: #5e6c84; margin-bottom: 18px; }
+  .status { font-size: 23px; margin-bottom: 16px; }
+  .lozenge { display: inline-block; padding: 3px 12px; border-radius: 6px; font-size: 19px; font-weight: 700; }
+  .rev { background: #deebff; color: #0747a6; } .done { background: #e3fcef; color: #006644; }
+  .facts { display: flex; gap: 40px; font-size: 19px; color: #5e6c84; margin-bottom: 20px; }
+  .facts b { display: block; color: #172b4d; font-size: 21px; font-weight: 600; }
+  .btn { display: inline-block; border: 2px solid #0b8a5f; color: #0b8a5f; font-weight: 700; font-size: 20px; padding: 9px 20px; border-radius: 10px; }
+  .thread { margin: 22px 0 0 72px; border-left: 4px solid #c8e8da; padding-left: 22px; }
+  .reply { font-size: 22px; color: #344563; padding: 12px 0; }
+  .reply b { color: #172b4d; }
+  .tag { font-size: 18px; color: #0b8a5f; font-weight: 700; margin-bottom: 6px; letter-spacing: .5px; }
+</style></head>
+<body>
+  <div class="left">
+    <div class="brand"><img src="logo-512.png" alt=""><span>tidy<b>ping</b></span></div>
+    <h1>Jira updates in<br>Google Chat, without<br>the noise.</h1>
+    <ul>
+      <li>Rules decide what gets sent</li>
+      <li>One thread per issue</li>
+      <li>Set up in two minutes, no bot to install</li>
+    </ul>
+  </div>
+  <div class="right">
+    <div class="space">
+      <div class="space-head"># backend-team</div>
+      <div class="msg">
+        <img class="avatar" src="logo-144.png" alt="">
+        <div class="card">
+          <div class="key">SCRUM-42: Fix login timeout</div>
+          <div class="sub">Bug · moved by Maya Chen</div>
+          <div class="status">Status: <span class="lozenge rev">IN REVIEW</span> → <span class="lozenge done">DONE</span></div>
+          <div class="facts"><div>Assignee<b>Sam Okafor</b></div><div>Priority<b>High</b></div></div>
+          <span class="btn">Open SCRUM-42</span>
+        </div>
+      </div>
+      <div class="thread">
+        <div class="tag">SAME THREAD</div>
+        <div class="reply"><b>Maya Chen</b> commented: “@Sam Okafor verified on staging”</div>
+        <div class="reply">Assigned to <b>Sam Okafor</b></div>
+      </div>
+    </div>
+  </div>
+</body></html>
