@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup guide | Tidyping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="index.html">tidy<span>ping</span></a>
+      <nav><a href="docs.html">Setup guide</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap doc">
+    <h1>Setup guide</h1>
+    <p>Setup takes about two minutes. You'll need to be a Jira administrator, and you'll need a Google Workspace account that's allowed to add webhooks to a Google Chat space.</p>
+
+    <h2>1. Install Tidyping</h2>
+    <p>Install Tidyping from the Atlassian Marketplace. When it's installed, go to <strong>Settings (⚙) → Apps → Tidyping: Google Chat Notifications</strong>.</p>
+
+    <h2>2. Create a Google Chat webhook</h2>
+    <ol>
+      <li>In Google Chat, open the space that should receive updates.</li>
+      <li>Click the space name, then choose <strong>Apps &amp; integrations → Webhooks → Add webhook</strong>.</li>
+      <li>Name it (for example, "Jira"), save, and copy the URL. It starts with <code>https://chat.googleapis.com/v1/spaces/</code>.</li>
+    </ol>
+    <p>If "Add webhooks" is greyed out, your Google Workspace administrator has turned off webhooks. They can turn them on under <em>Apps → Google Workspace → Google Chat → Chat apps</em> in the Admin console.</p>
+
+    <h2>3. Add a rule</h2>
+    <ul>
+      <li><strong>Rule name:</strong> anything that helps you recognize it, such as "Backend team".</li>
+      <li><strong>Webhook URL:</strong> paste the URL from step 2.</li>
+      <li><strong>Which issues (JQL):</strong> optional. Leave it empty for all issues, or narrow it down, for example <code>project = WEB AND priority &gt;= High</code>.</li>
+      <li><strong>Notify about:</strong> choose the events to send. "Other field edits" is off by default to keep spaces quiet.</li>
+      <li><strong>Only these status changes:</strong> optional, for example <code>In Review &gt; Done, * &gt; Blocked</code>. <code>*</code> matches any status.</li>
+      <li><strong>Message style:</strong> a card with an "Open issue" button, or a compact one- or two-line message.</li>
+    </ul>
+    <p>Click <strong>Save rule</strong>, then <strong>Send test message</strong>. A confirmation should appear in the space.</p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>No message arrived:</strong> check the rule's delivery status in the app. It shows the last result and the reason for any failure.</li>
+      <li><strong>"Webhook not found" or "refused":</strong> the webhook was deleted or changed. Create a new one and update the rule.</li>
+      <li><strong>A status change wasn't sent:</strong> if the rule has status-change limits, only the listed changes are sent. Moving an issue from To Do straight to Done doesn't match <code>In Progress &gt; Done</code>.</li>
+      <li><strong>Restricted issues aren't sent:</strong> this is by design. Turn on "Include restricted issues and private comments" for a rule only if everyone in that space may see them.</li>
+    </ul>
+
+    <h2>Support</h2>
+    <p>Email <a href="mailto:tidyping.support@gmail.com">tidyping.support@gmail.com</a>. We usually reply within two business days.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <a href="index.html">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a>
+      <p>Jira is a trademark of Atlassian. Google Chat is a trademark of Google LLC. Tidyping is not affiliated with or endorsed by either.</p>
+    </div>
+  </footer>
+</body>
+</html>

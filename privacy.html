@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy | Tidyping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="index.html">tidy<span>ping</span></a>
+      <nav><a href="docs.html">Setup guide</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap doc">
+    <h1>Privacy policy</h1>
+    <p class="meta">Effective date: December 6, 2026</p>
+
+    <p>This policy explains what data the Tidyping app for Jira Cloud ("Tidyping", "the app") processes, where it goes, and how to reach us. Tidyping is developed and operated by Isah Hamza ("we", "us").</p>
+
+    <h2>Summary</h2>
+    <ul>
+      <li>Tidyping runs entirely on Atlassian's Forge platform. We don't operate servers of our own.</li>
+      <li>The app sends Jira issue updates only to Google Chat spaces that your Jira administrator configures.</li>
+      <li>We don't sell data, use it for advertising, or track users.</li>
+    </ul>
+
+    <h2>Data the app processes</h2>
+    <p>When an issue is created, changed or commented on, and it matches a rule set up by your Jira administrator, the app reads these details from your Jira site:</p>
+    <ul>
+      <li>the issue key, summary, status, issue type and priority</li>
+      <li>the display name of the assignee and of the person who made the change</li>
+      <li>for comment events, the comment text, shortened to 500 characters</li>
+      <li>the names of the fields that changed</li>
+    </ul>
+    <p>By default, the app doesn't post issues that have a security level, comments restricted to a role or group, or internal service desk notes. An administrator can choose to include them for a specific rule.</p>
+
+    <h2>Where the data goes</h2>
+    <p>The details above are formatted into a message and sent to the Google Chat incoming webhook that your administrator configured. Once delivered, the message is held by Google under your organization's Google Workspace agreement and <a href="https://policies.google.com/privacy">Google's privacy policy</a>. The app doesn't send data anywhere else.</p>
+
+    <h2>Data the app stores</h2>
+    <p>The app stores the following in Atlassian Forge storage, which Atlassian hosts:</p>
+    <ul>
+      <li>notification rules: rule name, Google Chat webhook URL, filter (JQL), selected events and settings</li>
+      <li>the result of the most recent delivery for each rule: time, success or failure, error message and issue key</li>
+    </ul>
+    <p>Webhook URLs are never shown in full in the app's interface after they're saved. Issue content isn't stored by the app. It's read when an event happens and sent straight to Google Chat.</p>
+
+    <h2>Logs</h2>
+    <p>For troubleshooting, the app writes one log entry per Jira event. Each entry contains the issue key, the event type, status names for status changes, and whether a message was sent or skipped. Logs never include issue summaries or comment text. Atlassian holds these logs under its Forge data retention practices, and we can view them to provide support.</p>
+
+    <h2>Third parties</h2>
+    <ul>
+      <li><strong>Atlassian</strong> hosts and runs the app on its Forge platform. See <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian's privacy policy</a>.</li>
+      <li><strong>Google</strong> receives the messages in the Google Chat spaces your administrator chooses.</li>
+    </ul>
+    <p>We use no other processors, analytics tools or advertising services.</p>
+
+    <h2>Retention and deletion</h2>
+    <p>Deleting a rule in the app removes it, and its delivery status, from storage straight away. When the app is uninstalled from a Jira site, Atlassian deletes the app's stored data under its Forge data retention practices. To remove messages that were already posted, delete them in Google Chat.</p>
+
+    <h2>Your rights</h2>
+    <p>Depending on where you live, you may have rights to access, correct or delete personal data. The app stores no personal data beyond what's described above, and most of it is under your Jira administrator's control. For any request or question, contact us at the address below.</p>
+
+    <h2>This website</h2>
+    <p>This website is hosted on GitHub Pages and uses no cookies or analytics. GitHub may log visitors' IP addresses for security purposes. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy, we'll update the effective date above. Material changes will also be noted in the app's Marketplace listing.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:tidyping.support@gmail.com">tidyping.support@gmail.com</a></p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <a href="index.html">Home</a><a href="docs.html">Setup guide</a><a href="terms.html">Terms of use</a>
+      <p>Jira is a trademark of Atlassian. Google Chat is a trademark of Google LLC. Tidyping is not affiliated with or endorsed by either.</p>
+    </div>
+  </footer>
+</body>
+</html>

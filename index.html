@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidyping: Google Chat notifications for Jira, without the noise</title>
+  <meta name="description" content="Tidyping sends the Jira updates that matter to your Google Chat spaces: filtered by rules, grouped into one thread per issue, set up in two minutes.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="index.html">tidy<span>ping</span></a>
+      <nav>
+        <a href="docs.html">Setup guide</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <h1>Jira updates in Google Chat,<br>without the noise.</h1>
+      <p class="lead">Tidyping posts only the Jira changes your team cares about to your Google Chat spaces. Each issue gets its own thread, and setup takes two minutes with no bot configuration.</p>
+      <a class="btn" href="docs.html">Get started</a>
+      <a class="btn secondary" href="#why">Why Tidyping</a>
+    </div>
+
+    <section class="soft" id="why">
+      <div class="wrap">
+        <h2>Built from what teams said was broken</h2>
+        <table>
+          <thead><tr><th>The problem</th><th>What Tidyping does</th></tr></thead>
+          <tbody>
+            <tr><td>Setup fails, or needs browser cookie settings changed</td><td>Paste one webhook URL from your Google Chat space. There's no bot to install or authorize.</td></tr>
+            <tr><td>Every small edit floods the space</td><td>Rules choose which events are sent. Minor field edits are off by default.</td></tr>
+            <tr><td>You can't limit messages to specific status changes</td><td>Transition rules such as <code>In Review &gt; Done</code> or <code>* &gt; Blocked</code>.</td></tr>
+            <tr><td>Custom or translated issue types can't be filtered</td><td>Filters use JQL, so any project, issue type, priority or label works.</td></tr>
+            <tr><td>Each update starts a new thread</td><td>All updates for an issue stay in one thread.</td></tr>
+            <tr><td>Mentions show cryptic user IDs</td><td>Comments show people's names.</td></tr>
+            <tr><td>It fails silently</td><td>Each rule shows its last delivery and explains errors in plain English, plus a "Send test message" button.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>How it works</h2>
+        <div class="steps">
+          <div class="card"><div class="num">1</div><strong>Create a webhook</strong><p>In your Google Chat space, open Apps &amp; integrations → Webhooks and copy the URL.</p></div>
+          <div class="card"><div class="num">2</div><strong>Add a rule in Jira</strong><p>Paste the URL, choose which issues and events to send, and save.</p></div>
+          <div class="card"><div class="num">3</div><strong>Stay in the loop</strong><p>Matching updates arrive in the space, one thread per issue.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap">
+        <h2>Privacy by default</h2>
+        <p>Issues with a security level, comments limited to a role or group, and internal service desk notes are never posted unless an admin turns that on. Tidyping runs entirely on Atlassian's Forge platform. It has no servers of its own, and nothing is stored outside Atlassian. <a href="privacy.html">Read the privacy policy</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Pricing</h2>
+        <p>Free during launch. Personal direct-message notifications (when you're assigned, mentioned or watching an issue) are planned as an optional paid upgrade.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <a href="docs.html">Setup guide</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a>
+      <p>Jira is a trademark of Atlassian. Google Chat is a trademark of Google LLC. Tidyping is an independent product and is not affiliated with or endorsed by Atlassian or Google.</p>
+    </div>
+  </footer>
+</body>
+</html>
