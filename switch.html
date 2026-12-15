@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switching from Google Chat for Jira Cloud | Tidyping</title>
+  <meta name="description" content="Google Chat for Jira Cloud runs on Atlassian Connect, which reaches end of support on 31 January 2027. How to move your Jira notifications to Tidyping in about ten minutes, space by space.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo-144.png">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="logo-144.png" alt="" width="28" height="28">tidy<span>ping</span></a>
+      <nav><a href="docs.html">Setup guide</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap doc">
+    <h1>Switching from Google Chat for Jira Cloud</h1>
+    <p class="meta">Updated December 2026</p>
+
+    <p>If your team gets Jira updates in Google Chat through the <strong>Google Chat for Jira Cloud</strong> app (the "Jira" app inside Google Chat), this page explains what's changing and how to move to Tidyping without missing any notifications.</p>
+
+    <h2>What's changing</h2>
+    <ul>
+      <li>Google Chat for Jira Cloud is built on <strong>Atlassian Connect</strong>, an older app framework. Its Marketplace listing shows the last update in <strong>November 2021</strong>.</li>
+      <li>Atlassian <a href="https://developer.atlassian.com/platform/adopting-forge-from-connect/changelog/">ends support for Connect on 31 January 2027</a>. After that date Atlassian will only fix critical security issues in Connect, and Connect apps may stop working properly without much notice.</li>
+      <li>Since mid-2026, Jira admins may also see an end-of-support warning for Connect apps on the <em>Connected apps</em> page in Atlassian Administration.</li>
+    </ul>
+    <p>Nothing will necessarily break on 1 February. But if your team relies on these messages, it's safer to move while you can test calmly than after notifications quietly stop.</p>
+
+    <h2>How the two apps compare</h2>
+    <p>We'd rather you know up front what Tidyping does and doesn't do yet.</p>
+    <table>
+      <thead><tr><th></th><th>Google Chat for Jira Cloud</th><th>Tidyping</th></tr></thead>
+      <tbody>
+        <tr><td>Built on</td><td>Atlassian Connect (support ends 31 Jan 2027)</td><td>Atlassian Forge, Atlassian's current platform</td></tr>
+        <tr><td>Notifications in spaces</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Choose which issues</td><td>By project, issue type or field</td><td>Any JQL query: projects, issue types (including custom and translated ones), priority, labels, components</td></tr>
+        <tr><td>Limit status updates to specific changes</td><td>No</td><td>Yes, for example <code>In Review &gt; Done</code> or <code>* &gt; Blocked</code></td></tr>
+        <tr><td>One thread per issue</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Names in mentions</td><td>Users report raw account IDs</td><td>People's names</td></tr>
+        <tr><td>Restricted issues and private comments</td><td>Not described</td><td>Never posted unless an admin turns that on for a rule</td></tr>
+        <tr><td>Delivery status and test message</td><td>Not described</td><td>Yes. Each rule shows its last delivery and explains errors</td></tr>
+        <tr><td>Setup</td><td>Add a Chat app, then authorize it in a browser</td><td>Paste a webhook URL from the space</td></tr>
+        <tr><td>Personal notifications in direct messages</td><td>Yes</td><td>Not yet. Planned as an optional paid upgrade</td></tr>
+        <tr><td>Issue previews when someone pastes a Jira link</td><td>Yes</td><td>Not yet</td></tr>
+        <tr><td>Create issues from Google Chat (<code>/jira_create</code>)</td><td>Yes</td><td>Not yet</td></tr>
+        <tr><td>Price</td><td>Free</td><td>Free during launch. Today's features stay free</td></tr>
+      </tbody>
+    </table>
+    <p>If your team depends on direct messages, link previews or creating issues from Chat, Tidyping can't replace those yet. Move your space notifications now and keep an eye on our updates.</p>
+
+    <h2>Before you start</h2>
+    <ul>
+      <li>You need to be a <strong>Jira administrator</strong> to install Tidyping.</li>
+      <li>In Google Chat, you need permission to <strong>add webhooks</strong> to the spaces. If "Add webhooks" is greyed out, your Google Workspace admin has turned webhooks off. They can turn them on under <em>Apps → Google Workspace → Google Chat → Chat apps</em> in the Admin console.</li>
+      <li>Set aside about ten minutes, plus two or three minutes per space.</li>
+    </ul>
+
+    <h2>Step 1: Write down what each space receives today</h2>
+    <p>Open each Google Chat space that gets Jira updates and check the Jira app's notification settings there. For each space, note:</p>
+    <ul>
+      <li>which <strong>projects</strong> it follows,</li>
+      <li>any <strong>issue type</strong> or field limits,</li>
+      <li>which <strong>events</strong> it sends (new issues, status changes, comments, assignments).</li>
+    </ul>
+
+    <h2>Step 2: Install Tidyping</h2>
+    <p>Install <a href="https://marketplace.atlassian.com/apps/4158937456">Tidyping from the Atlassian Marketplace</a>. Then go to <strong>Settings (⚙) → Apps → Tidyping: Google Chat Notifications</strong>.</p>
+
+    <h2>Step 3: Recreate each space as a rule</h2>
+    <ol>
+      <li>In the Google Chat space, click the space name, then <strong>Apps &amp; integrations → Webhooks → Add webhook</strong>. Name it "Jira" and copy the URL.</li>
+      <li>In Tidyping, go to the <strong>Add a rule</strong> form, give the rule a name (such as the space name), and paste the URL.</li>
+      <li>Turn your notes from step 1 into a rule using the table below.</li>
+      <li>Click <strong>Save rule</strong>, then <strong>Send test message</strong>, and check that it arrives in the space.</li>
+    </ol>
+    <table>
+      <thead><tr><th>If the old app was set to…</th><th>In Tidyping…</th></tr></thead>
+      <tbody>
+        <tr><td>Project WEB</td><td>Which issues (JQL): <code>project = WEB</code></td></tr>
+        <tr><td>Projects WEB and API</td><td><code>project in (WEB, API)</code></td></tr>
+        <tr><td>Only bugs</td><td><code>project = WEB AND issuetype = Bug</code></td></tr>
+        <tr><td>Only high-priority issues</td><td><code>project = WEB AND priority in (High, Highest)</code></td></tr>
+        <tr><td>New issues</td><td>Notify about: <strong>Issue created</strong></td></tr>
+        <tr><td>Status changes</td><td>Notify about: <strong>Status changed</strong>. Optionally list only the changes that matter, for example <code>In Review &gt; Done</code></td></tr>
+        <tr><td>Comments</td><td>Notify about: <strong>New comment</strong></td></tr>
+        <tr><td>All changes</td><td>Turn on every event, including <strong>Other field edits</strong>. Most teams find this too noisy and leave it off</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Step 4: Run both for a day</h2>
+    <p>Leave the old app running for a day or two while Tidyping posts in the same spaces. You'll see some updates twice, which is expected. It lets you confirm that Tidyping sends everything the team needs and nothing it doesn't.</p>
+
+    <h2>Step 5: Remove the old app</h2>
+    <ol>
+      <li>In each space, remove the Jira app from the space's <strong>Apps &amp; integrations</strong>. Removing it deletes that space's old settings, so do this only after step 4.</li>
+      <li>When every space has moved, uninstall <strong>Google Chat for Jira Cloud</strong> in Jira under <strong>Settings (⚙) → Apps → Manage apps</strong>.</li>
+    </ol>
+
+    <h2>Questions</h2>
+    <p><strong>Do I have to switch before 31 January 2027?</strong><br>
+    No date forces the old app to stop. After 31 January, Atlassian no longer supports Connect, so problems may not be fixed. Moving before then means you choose when to switch.</p>
+
+    <p><strong>Can't I just use Jira Automation instead?</strong><br>
+    Yes. Jira Automation can post to a Google Chat webhook with a "Send web request" action, and for one or two simple alerts that works well. Runs count toward your plan's automation limits, and you write the message JSON yourself. Tidyping adds one thread per issue, status-change filters, names in mentions, restricted-content protection and delivery status without any JSON.</p>
+
+    <p><strong>Who makes Tidyping?</strong><br>
+    Tidyping is an independent app built on Atlassian Forge. It's not made by Google or Atlassian. It has no servers of its own and stores nothing outside Atlassian. See the <a href="privacy.html">privacy policy</a>.</p>
+
+    <p><strong>Something didn't work.</strong><br>
+    Email <a href="mailto:tidyping.support@gmail.com">tidyping.support@gmail.com</a> with what you tried and what you saw. We usually reply within two business days, and we'll help you move your setup.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <a href="index.html">Home</a><a href="docs.html">Setup guide</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a>
+      <p>Jira is a trademark of Atlassian. Google Chat is a trademark of Google LLC. "Google Chat for Jira Cloud" is published by Google LLC. Tidyping is an independent product and is not affiliated with or endorsed by Atlassian or Google.</p>
+    </div>
+  </footer>
+</body>
+</html>
