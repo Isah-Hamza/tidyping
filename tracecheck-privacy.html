@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracecheck privacy policy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap doc">
+    <h1>Tracecheck privacy policy</h1>
+    <p class="meta">Effective date: December 20, 2026</p>
+
+    <p>This policy explains what data the Tracecheck app for Jira and Confluence Cloud ("Tracecheck", "the app") processes. Tracecheck is developed by Isah Hamza ("we", "us").</p>
+
+    <h2>Summary</h2>
+    <ul>
+      <li>Tracecheck runs entirely on Atlassian's Forge platform ("Runs on Atlassian"). We don't operate servers, and the app sends no data outside Atlassian.</li>
+      <li>The app doesn't store personal data. It reads Jira data when you open its pages or ask its Rovo agent, and returns the results to you.</li>
+      <li>We don't sell data, use it for advertising, or track users.</li>
+    </ul>
+
+    <h2>Data the app reads</h2>
+    <p>To check whether requirements are audit-ready, the app reads, as the signed-in user and only within that user's Jira permissions:</p>
+    <ul>
+      <li>work items labelled "requirement": key, summary, status, labels, description and assignee</li>
+      <li>linked work items (to find tests and their status)</li>
+      <li>web links on those work items (to find design documents)</li>
+      <li>comments on those work items, and their authors (to find approvals)</li>
+    </ul>
+    <p>This data is processed only while the request runs. It isn't kept by the app.</p>
+
+    <h2>Data the app writes</h2>
+    <p>The app changes your site only when you ask it to:</p>
+    <ul>
+      <li><strong>Publish audit report:</strong> creates a Confluence page with the readiness results.</li>
+      <li><strong>Add sample data:</strong> creates example work items, links, comments and Confluence pages, labelled "tracecheck-sample". <strong>Remove sample data</strong> deletes those work items.</li>
+    </ul>
+
+    <h2>Rovo</h2>
+    <p>When you use the Audit Readiness agent, your questions and the app's results are handled by Atlassian Rovo under Atlassian's own terms and privacy policy.</p>
+
+    <h2>Logs</h2>
+    <p>Atlassian keeps short-lived app logs for troubleshooting. Tracecheck logs only work item and space keys and error messages, never descriptions or comment text.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or requests: <a href="mailto:tidyping.support@gmail.com">tidyping.support@gmail.com</a>.</p>
+  </main>
+</body>
+</html>
